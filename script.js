@@ -124,3 +124,20 @@ document.querySelectorAll("[data-case-open]").forEach((card) => {
   // A link ending in #case-cloud-cost opens the case study directly
   if (location.hash === `#${dialog.id}`) dialog.showModal();
 });
+
+// Recommendations: "Read more" opens the full text in a pop-up
+const recDialog = document.getElementById("rec-dialog");
+document.querySelectorAll(".rec__more").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".rec");
+    recDialog.querySelector(".rd__text").innerHTML = card.querySelector("blockquote").innerHTML;
+    recDialog.querySelector(".rd__person").innerHTML = card.querySelector("figcaption").innerHTML;
+    recDialog.showModal();
+    recDialog.scrollTop = 0;
+  })
+);
+recDialog.addEventListener("click", (e) => {
+  const box = recDialog.getBoundingClientRect();
+  const outside = e.target === recDialog && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom);
+  if (outside || e.target.closest("[data-rec-close]")) recDialog.close();
+});

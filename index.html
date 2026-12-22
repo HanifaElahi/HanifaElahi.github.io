@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2026-11-17" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-22" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%236366f1'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>HE</text></svg>" />
 </head>
 <body>
@@ -377,7 +377,8 @@
         <div class="recs">
           <figure class="rec">
             <span class="rec__mark" aria-hidden="true">“</span>
-            <blockquote>I worked with Hanifa for almost four years at Maqsad, where she grew from Data Analyst to Lead Data Analyst. She built the financial and operating models we ran the company on… what truly sets her apart is her judgement… I relied on her work for our most important decisions… I would hire her again without hesitation.</blockquote>
+            <blockquote><p>I worked with Hanifa for almost four years at Maqsad, where she grew from Data Analyst to Lead Data Analyst.</p> <p>She built the financial and operating models we ran the company on: multi-year projections, unit economics, and our annual revenue and sales targets. Her technical skills are excellent, but what truly sets her apart is her judgement. She challenges assumptions before building on them, ties every number back to its source, and explains trade-offs in plain terms. I relied on her work for our most important decisions.</p> <p>Her impact extended into the commercial side as well. She worked with our sales team to design a structured sales process, and set up an AI calling agent to expand the team’s capacity.</p> <p>Having come from consulting and banking, I’ve worked with many strong analysts. Hanifa is among the very best. I would hire her again without hesitation.</p></blockquote>
+            <button class="rec__more" type="button" aria-label="Read Taha Ahmed’s full recommendation">Read more →</button>
             <figcaption>
               <span class="rec__av" aria-hidden="true">TA</span>
               <span><strong>Taha Ahmed</strong><span class="rec__role">Co-founder, Maqsad</span><span class="rec__rel">Managed Hanifa directly</span></span>
@@ -385,7 +386,8 @@
           </figure>
           <figure class="rec">
             <span class="rec__mark" aria-hidden="true">“</span>
-            <blockquote>I worked with Hanifa for several years on our Data Analyst team. She came in with strong technical skills, and over time she built real business and product sense on top of them… She owned the KPIs in our company dashboard and kept them accurate… we made decisions off her analysis.</blockquote>
+            <blockquote><p>I worked with Hanifa for several years on our Data Analyst team. She came in with strong technical skills, and over time she built real business and product sense on top of them.</p> <p>She owned the KPIs in our company dashboard and kept them accurate, so we always had a true picture of the business. She was reliable, and we made decisions off her analysis. Overtime she developed an understanding of marketing, sales and product, and how they all connect in the numbers. This made her work more impactful to a variety of teams</p></blockquote>
+            <button class="rec__more" type="button" aria-label="Read Rooshan Aziz’s full recommendation">Read more →</button>
             <figcaption>
               <span class="rec__av" aria-hidden="true">RA</span>
               <span><strong>Rooshan Aziz</strong><span class="rec__role">Co-founder, Maqsad</span><span class="rec__rel">Managed Hanifa directly</span></span>
@@ -393,7 +395,8 @@
           </figure>
           <figure class="rec">
             <span class="rec__mark" aria-hidden="true">“</span>
-            <blockquote>Hanifa is an incredibly passionate data leader who sets the gold standard for what it means to be a data analyst – extremely skilled at her craft, knowledgeable, with immaculate attention to detail and very organised in her workflows… A dependable and great mentor to the rest of the team…</blockquote>
+            <blockquote><p>Hanifa is an incredibly passionate data leader who sets the gold standard for what it means to be a data analyst – extremely skilled at her craft, knowledgeable, with immaculate attention to detail and very organised in her workflows, placing strong emphasis on data quality and understanding the underlying question being asked through data. A dependable and great mentor to the rest of the team, she stays up to date within her field and is versatile in dealing with both technical and commercial stakeholders. She is an all-star, and it was my pleasure to have her in my corner!</p></blockquote>
+            <button class="rec__more" type="button" aria-label="Read Afreen Dar’s full recommendation">Read more →</button>
             <figcaption>
               <span class="rec__av" aria-hidden="true">AD</span>
               <span><strong>Afreen Dar</strong><span class="rec__role">Senior Product Manager</span><span class="rec__rel">Managed Hanifa directly</span></span>
@@ -401,7 +404,8 @@
           </figure>
           <figure class="rec">
             <span class="rec__mark" aria-hidden="true">“</span>
-            <blockquote>Hanifa is a super talented individual whose attention to detail, curiosity and dedication have been qualities I have always deeply appreciated… She uses AI incredibly effectively to amplify her impact, bringing the kind of output you would expect from an entire data team!</blockquote>
+            <blockquote><p>Hanifa is a super talented individual whose attention to detail, curiosity and dedication have been qualities I have always deeply appreciated.</p> <p>She brings a rare combination of analytical thinking, technical depth, and a willingness to take on any challenge that comes her way. Whether it’s analysis, data engineering, or solving a new problem, she approaches everything with 100% ownership and a problem solving mindset. She uses AI incredibly effectively to amplify her impact, bringing the kind of output you would expect from an entire data team!</p> <p>I’ve genuinely loved working with Hanifa, and any team would be lucky to have someone as skilled as her!</p></blockquote>
+            <button class="rec__more" type="button" aria-label="Read Dania Zulfiqar Siddiqui’s full recommendation">Read more →</button>
             <figcaption>
               <span class="rec__av" aria-hidden="true">DS</span>
               <span><strong>Dania Zulfiqar Siddiqui</strong><span class="rec__role">Product Manager</span><span class="rec__rel">Worked on the same team</span></span>
@@ -429,6 +433,14 @@
       </div>
     </section>
   </main>
+
+  <!-- Full recommendation pop-up: filled from the card that was clicked (see script.js) -->
+  <dialog class="rd" id="rec-dialog" aria-label="Full recommendation">
+    <button class="cs__close" type="button" aria-label="Close recommendation" data-rec-close>✕</button>
+    <span class="rec__mark" aria-hidden="true">“</span>
+    <div class="rd__text"></div>
+    <div class="rd__person"></div>
+  </dialog>
 
   <!-- Case study pop-ups: each opened from its card in #work (see script.js) -->
   <dialog class="cs" id="case-cloud-cost" aria-labelledby="cs-cloud-title">
@@ -804,6 +816,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2026-11-17"></script>
+  <script src="script.js?v=2026-12-22"></script>
 </body>
 </html>

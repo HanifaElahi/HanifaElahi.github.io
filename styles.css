@@ -179,7 +179,6 @@ ul, ol { margin: 0; padding: 0; }
 .section__head { max-width: 720px; margin-bottom: 52px; }
 .section__head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; }
 .section__head--compact { margin-bottom: 36px; }
-.section__sub { color: var(--muted); margin-top: 14px; font-size: 17px; }
 
 /* Case studies: compact cards in a grid */
 /* Three case studies per row */
@@ -216,6 +215,30 @@ ul, ol { margin: 0; padding: 0; }
 .rec figcaption strong { display: block; font-size: 14.5px; color: var(--text); }
 .rec__role { display: block; font-size: 13px; color: var(--muted); }
 .rec__rel { display: block; font: 400 11.5px/1.5 var(--mono); color: var(--faint); }
+
+/* Every card shows the same number of lines, so the row stays even; the pop-up shows the full text */
+.js .rec blockquote { flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+.rec blockquote p { display: inline; }
+.rec__more { display: none; align-self: flex-start; padding: 12px 12px 12px 0; margin: -12px 0; background: none; border: 0; cursor: pointer; font: 600 13px/1 var(--font); color: #93c5fd; }
+.js .rec__more { display: block; }
+.rec__more:hover { color: #fff; }
+
+/* Full recommendation pop-up */
+body:has(.rd[open]) { overflow: hidden; }
+.rd {
+  width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 32px; overflow-y: auto;
+  background: var(--bg-2); color: var(--text); border: 1px solid var(--border-2); border-radius: 20px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.7);
+}
+.rd:focus-visible { outline: none; }
+.rd::backdrop { background: rgba(5,7,12,.72); backdrop-filter: blur(6px); }
+.rd .cs__close { float: right; }
+.rd .rec__mark { display: block; height: 30px; }
+.rd__text { clear: both; padding-top: 10px; }
+.rd__text p { color: #c3cad8; font-size: 15.5px; line-height: 1.65; }
+.rd__text p + p { margin-top: 14px; }
+.rd__person { display: flex; gap: 12px; align-items: center; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+.rd__person strong { display: block; font-size: 15px; }
 
 /* ===== Writing ===== */
 /* Article cards. Medium covers get a soft wash in the site gradient so they match the theme. */
@@ -428,13 +451,16 @@ body:has(.cs[open]) { overflow: hidden; }
 @media (min-width: 981px) {
   .case, .post { min-height: 430px; }
 }
-@media (min-width: 981px) and (max-width: 1150px) {
+@media (min-width: 981px) and (max-width: 1260px) {
   .case, .post { min-height: 470px; }
+}
+@media (min-width: 981px) and (max-width: 1080px) {
+  .case, .post { min-height: 500px; }
 }
 @media (min-width: 761px) and (max-width: 980px) {
   .case, .post { min-height: 460px; }
   .toolkit__cat:not(.toolkit__cat--wide) { min-height: 250px; }
-  .rec { min-height: 316px; }
+  .rec { min-height: 330px; }
 }
 
 /* ===== Responsive ===== */
